@@ -775,3 +775,5 @@ footer { padding: clamp(60px, 9vw, 100px) clamp(20px, 5vw, 64px) 50px; text-alig
   .form-row { grid-template-columns: 1fr; }
   section { padding-block: 56px; }
 }
+
+.project-preview-card .case-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }

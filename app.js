@@ -1,5 +1,6 @@
 import { firebaseConfig } from "./firebase-config.js";
 import { cloudinaryConfig } from "./cloudinary-config.js";
+import { STATIC_PROJECTS, STATIC_RECORDS, withStatic } from "./static-content.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
@@ -187,7 +188,8 @@ const CATEGORY_LABELS = {
   activities: "Activity",
   "short-quiz": "Short Quiz",
   "long-quiz": "Long Quiz",
-  exams: "Exam"
+  exams: "Exam",
+  certificates: "Certificate"
 };
 
 // ================================================================
@@ -218,12 +220,13 @@ if (document.querySelector(".record-list")) {
       document.querySelectorAll(".record-list").forEach((list) => {
         list.innerHTML = `<p class="empty-state compact">Couldn't load items. Check your Firebase config and Firestore rules.</p>`;
       });
+      renderCategory("certificates"); // bundled certificates don't need Firestore
     }
   );
 }
 
 function renderAllTabs() {
-  ["activities", "short-quiz", "long-quiz", "exams"].forEach(renderCategory);
+  ["activities", "short-quiz", "long-quiz", "exams", "certificates"].forEach(renderCategory);
 }
 function renderActiveTab() {
   renderCategory(activeCategory);
@@ -233,14 +236,15 @@ const EMPTY_COPY = {
   activities: "No activities yet. Uploaded activities will appear here.",
   "short-quiz": "No short quizzes yet. Your uploaded quizzes will appear here.",
   "long-quiz": "No long quizzes yet. Your uploaded quizzes will appear here.",
-  exams: "No exams yet. Uploaded exams will appear here."
+  exams: "No exams yet. Uploaded exams will appear here.",
+  certificates: "No certificates yet. Uploaded certificates will appear here."
 };
 
 function renderCategory(category) {
   const list = document.querySelector(`.record-list[data-list="${category}"]`);
   if (!list) return;
 
-  const items = allRecords
+  const items = withStatic(allRecords, STATIC_RECORDS)
     .filter((r) => r.category === category)
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
@@ -262,7 +266,7 @@ function renderCategory(category) {
       ? `<span class="record-date">${escapeHtml(item.date)}</span>`
       : "";
 
-    const adminActions = isAdmin
+    const adminActions = isAdmin && !item.static
       ? `<div class="record-actions">
            <button class="icon-btn" type="button" title="Edit" data-edit-id="${item.id}">✎</button>
            <button class="icon-btn danger" type="button" title="Delete" data-delete-id="${item.id}">🗑</button>
@@ -317,7 +321,7 @@ function openViewer(record) {
 document.addEventListener("click", (e) => {
   const viewId = e.target.dataset.viewId;
   if (viewId) {
-    const record = allRecords.find((r) => r.id === viewId);
+    const record = withStatic(allRecords, STATIC_RECORDS).find((r) => r.id === viewId);
     if (record) openViewer(record);
   }
 });
@@ -470,15 +474,13 @@ if (needsProjects) {
     },
     (err) => {
       console.error("Failed to load projects:", err);
-      if (caseStudyList) {
-        caseStudyList.innerHTML = `<p class="empty-state compact">Couldn't load projects. Check your Firebase config and Firestore rules.</p>`;
-      }
+      renderProjects(); // still show bundled projects
     }
   );
 }
 
 function renderProjects() {
-  const sorted = [...allProjects].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const sorted = withStatic(allProjects, STATIC_PROJECTS).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
   if (featuredProjectsGrid) {
     const featured = sorted.slice(0, 3);
@@ -517,23 +519,27 @@ function renderFeaturedCard(project) {
       <h3>${escapeHtml(project.title)}</h3>
       <p>${escapeHtml(project.description || "")}</p>
       <div class="tech-row">${techs}</div>
+      ${projectLinks(project)}
     </div>`;
+}
+
+function projectLinks(project) {
+  const links = [
+    project.link ? `<a class="btn btn-ghost btn-small" href="${escapeAttr(project.link)}" target="_blank" rel="noreferrer">View live</a>` : "",
+    project.repoLink ? `<a class="btn btn-ghost btn-small" href="${escapeAttr(project.repoLink)}" target="_blank" rel="noreferrer">Repository</a>` : ""
+  ].join("");
+  return links ? `<div class="case-links">${links}</div>` : "";
 }
 
 function renderCaseStudy(project, index) {
   const techs = techList(project)
     .map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("");
 
-  const links = [
-    project.link ? `<a class="btn btn-ghost btn-small" href="${escapeAttr(project.link)}" target="_blank" rel="noreferrer">View live</a>` : "",
-    project.repoLink ? `<a class="btn btn-ghost btn-small" href="${escapeAttr(project.repoLink)}" target="_blank" rel="noreferrer">Repository</a>` : ""
-  ].join("");
-
   const thumb = project.imageURL
     ? `<div class="case-thumb"><img src="${escapeAttr(project.imageURL)}" alt="${escapeAttr(project.title)} preview"></div>`
     : "";
 
-  const adminActions = isAdmin
+  const adminActions = isAdmin && !project.static
     ? `<div class="case-actions">
          <button class="icon-btn" type="button" title="Edit" data-edit-project-id="${project.id}">✎</button>
          <button class="icon-btn danger" type="button" title="Delete" data-delete-project-id="${project.id}">🗑</button>
@@ -552,7 +558,7 @@ function renderCaseStudy(project, index) {
         <h3>${escapeHtml(project.title)}</h3>
         <p class="case-desc">${escapeHtml(project.description || "")}</p>
         <div class="tech-row">${techs}</div>
-        <div class="case-links">${links}</div>
+        ${projectLinks(project)}
         ${thumb}
         ${adminActions}
       </div>

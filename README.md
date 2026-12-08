@@ -100,6 +100,10 @@ Visit `http://localhost:8000`, click **Admin** in the nav, log in, and try addin
 - DOC/DOCX files can't be rendered natively in a browser — the viewer is honest about that and offers Download / Open in new tab instead of pretending to preview them.
 - Experience currently shows only your verified education entry. No jobs, internships, or leadership roles are listed because none exist in the data yet — add them as real content when they happen rather than as placeholders.
 
+## Bundled content (static-content.js)
+
+Some content ships with the site instead of living in Firestore: the Cozy Palace project and the COIL certificates (PDFs in `certificates/`, shown under **Documents > Certificates**). It's defined in `static-content.js`, appears for everyone even if Firestore is unreachable, and has no admin edit/delete buttons. To change it, edit that file and push. If you add a Firestore item with the same title, the Firestore one is shown instead.
+
 ## Extending it later
 
 - **Add a document category**: duplicate a tab + tab-content block in `documents.html`, add its button/category value, and add its empty-state copy to `EMPTY_COPY` in `app.js`.
