@@ -1,6 +1,5 @@
 import { firebaseConfig } from "./firebase-config.js";
 import { cloudinaryConfig } from "./cloudinary-config.js";
-import { STATIC_PROJECTS, STATIC_RECORDS, withStatic } from "./static-content.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
@@ -220,7 +219,6 @@ if (document.querySelector(".record-list")) {
       document.querySelectorAll(".record-list").forEach((list) => {
         list.innerHTML = `<p class="empty-state compact">Couldn't load items. Check your Firebase config and Firestore rules.</p>`;
       });
-      renderCategory("certificates"); // bundled certificates don't need Firestore
     }
   );
 }
@@ -244,7 +242,7 @@ function renderCategory(category) {
   const list = document.querySelector(`.record-list[data-list="${category}"]`);
   if (!list) return;
 
-  const items = withStatic(allRecords, STATIC_RECORDS)
+  const items = allRecords
     .filter((r) => r.category === category)
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
@@ -266,7 +264,7 @@ function renderCategory(category) {
       ? `<span class="record-date">${escapeHtml(item.date)}</span>`
       : "";
 
-    const adminActions = isAdmin && !item.static
+    const adminActions = isAdmin
       ? `<div class="record-actions">
            <button class="icon-btn" type="button" title="Edit" data-edit-id="${item.id}">✎</button>
            <button class="icon-btn danger" type="button" title="Delete" data-delete-id="${item.id}">🗑</button>
@@ -321,7 +319,7 @@ function openViewer(record) {
 document.addEventListener("click", (e) => {
   const viewId = e.target.dataset.viewId;
   if (viewId) {
-    const record = withStatic(allRecords, STATIC_RECORDS).find((r) => r.id === viewId);
+    const record = allRecords.find((r) => r.id === viewId);
     if (record) openViewer(record);
   }
 });
@@ -474,13 +472,15 @@ if (needsProjects) {
     },
     (err) => {
       console.error("Failed to load projects:", err);
-      renderProjects(); // still show bundled projects
+      if (caseStudyList) {
+        caseStudyList.innerHTML = `<p class="empty-state compact">Couldn't load projects. Check your Firebase config and Firestore rules.</p>`;
+      }
     }
   );
 }
 
 function renderProjects() {
-  const sorted = withStatic(allProjects, STATIC_PROJECTS).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const sorted = [...allProjects].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
   if (featuredProjectsGrid) {
     const featured = sorted.slice(0, 3);
@@ -539,7 +539,7 @@ function renderCaseStudy(project, index) {
     ? `<div class="case-thumb"><img src="${escapeAttr(project.imageURL)}" alt="${escapeAttr(project.title)} preview"></div>`
     : "";
 
-  const adminActions = isAdmin && !project.static
+  const adminActions = isAdmin
     ? `<div class="case-actions">
          <button class="icon-btn" type="button" title="Edit" data-edit-project-id="${project.id}">✎</button>
          <button class="icon-btn danger" type="button" title="Delete" data-delete-project-id="${project.id}">🗑</button>
