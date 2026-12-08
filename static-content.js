@@ -39,6 +39,7 @@ export const STATIC_RECORDS = [
   cert("aao-2", "Topic 2: Measuring Algorithm Performance and Efficiency & Optimizing Code for Better Performance", "Algorithm Analysis and Optimization", "2026-11-20", "coil-algorithm-analysis-topic2.pdf", "UWP-2026-KRH5PQZW"),
   cert("aao-3", "Topic 3: Performance Real-World Applications of Algorithms in Everyday Technology", "Algorithm Analysis and Optimization", "2026-11-20", "coil-algorithm-analysis-topic3.pdf", "UWP-2026-EXQKJSS6"),
   cert("aao-4", "Topic 4: Graph Algorithms for Network Optimization: Theory and Applications", "Algorithm Analysis and Optimization", "2026-11-20", "coil-algorithm-analysis-topic4.pdf", "UWP-2026-KKEQJMQY"),
+  cert("hci-1", "Topic 1: Human-Computer Interaction Fundamentals", "Human Computer Interaction", "2026-11-13", "coil-hci-topic1.pdf", "UWP-2026-P0GFHWKV"),
   cert("hci-2", "Topic 2: Design Thinking: Designing for People", "Human Computer Interaction", "2026-11-13", "coil-hci-topic2.pdf", "UWP-2026-GRFQSJZX"),
   cert("hci-3", "Topic 3: Evaluating User Satisfaction Through Usability Testing", "Human Computer Interaction", "2026-11-13", "coil-hci-topic3.pdf", "UWP-2026-ETBA8B4A"),
   cert("hci-4", "Topic 4: Neuroinclusive HCI in Higher Education", "Human Computer Interaction", "2026-11-13", "coil-hci-topic4.pdf", "UWP-2026-ZVOGFIHL")
