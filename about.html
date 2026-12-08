@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#f6f6f2">
 <title>About — Neil Francis Espinosa</title>
 <meta name="description" content="Computer Science student at Cavite State University, learning full-stack development by building real, working projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo">NE<span class="logo-dot">.</span></a>
+    <a href="index.html" class="logo">Neil Francis Espinosa</a>
     <ul class="nav-links">
       <li><a href="index.html" class="nav-link">Home</a></li>
       <li><a href="about.html" class="nav-link active">About</a></li>
@@ -30,18 +31,18 @@
   </div>
 </nav>
 
-<section class="page-hero">
+<main id="main">
+<section class="page-head">
   <div class="container">
-    <span class="kicker">About</span>
     <h1>Computer Science student who learns by building.</h1>
     <p>A closer look at how I got here, what I currently work with, and how I approach a new problem.</p>
   </div>
 </section>
 
-<section class="reveal">
+<section>
   <div class="container about-grid">
     <div>
-      <p class="about-lede">Hello — I've been tinkering with hardware and software since high school.</p>
+      <h2 class="about-lede">Hello — I've been tinkering with hardware and software since high school.</h2>
     </div>
     <div class="about-copy">
       <p>That habit started early: taking apart hardware and poking at code side by side, long before any of it was coursework. It's the same instinct that still drives how I learn today — open it up, see how it works, then build something with it.</p>
@@ -51,11 +52,10 @@
   </div>
 </section>
 
-<section class="reveal">
+<section>
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="kicker">Toolkit</span>
         <h2>Technical skills</h2>
       </div>
       <p>What I've actually used to build and ship this portfolio and the coursework behind it.</p>
@@ -101,38 +101,35 @@
   </div>
 </section>
 
-<section class="reveal">
+<section>
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="kicker">Approach</span>
         <h2>How I work</h2>
       </div>
     </div>
     <div class="work-list">
       <div class="work-item">
-        <span class="idx">01</span>
         <h3>Learn by building</h3>
         <p>Concepts stick once I've actually shipped something with them — this portfolio's live database is a product of that, not a class assignment.</p>
       </div>
       <div class="work-item">
-        <span class="idx">02</span>
         <h3>Read the docs first</h3>
         <p>Before wiring up a new service — Firebase rules, Cloudinary presets — I go through the documentation instead of guessing at defaults.</p>
       </div>
       <div class="work-item">
-        <span class="idx">03</span>
         <h3>Iterate in the open</h3>
         <p>I'd rather ship a working, honest version of something and improve it than hide an unfinished idea until it's "done."</p>
       </div>
       <div class="work-item">
-        <span class="idx">04</span>
         <h3>Document as I go</h3>
         <p>Setup steps, configuration, and decisions get written down — for teammates, for evaluators, and for future me.</p>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer id="contact">
   <div class="footer-cta">
@@ -150,7 +147,7 @@
 
 <div class="modal-overlay" id="loginModal">
   <div class="modal-box">
-    <button class="modal-close" type="button" data-close-modal="loginModal">&times;</button>
+    <button class="modal-close" type="button" data-close-modal="loginModal" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h3>Admin login</h3>
     <p class="modal-subtitle">Sign in to add, edit, or remove content.</p>
     <button type="button" id="googleLoginBtn" class="btn btn-ghost google-btn">

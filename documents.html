@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#f6f6f2">
 <title>Documents — Neil Francis Espinosa</title>
 <meta name="description" content="Academic directory of activities, short quizzes, long quizzes, exams, and certificates for Neil Francis Espinosa's Computer Science coursework, viewable directly in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="cabinet-page">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo">NE<span class="logo-dot">.</span></a>
+    <a href="index.html" class="logo">Neil Francis Espinosa</a>
     <ul class="nav-links">
       <li><a href="index.html" class="nav-link">Home</a></li>
       <li><a href="about.html" class="nav-link">About</a></li>
@@ -30,88 +31,61 @@
   </div>
 </nav>
 
-<section class="page-hero">
-  <div class="container">
-    <span class="kicker">Academic directory</span>
-    <h1>Documents</h1>
-    <p>Coursework, laboratory outputs, and assessments. Anything with a file opens right here — no forced download.</p>
+<main id="main">
+<section class="page-head">
+  <div class="container page-head-grid">
+    <div>
+      <h1>Documents</h1>
+      <p class="page-lede">Coursework, assessments and certificates from BS Computer Science at Cavite State University&nbsp;Silang. Open any file right here in the browser.</p>
+    </div>
+    <label class="search-field" for="docSearch">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="visually-hidden">Search documents</span>
+      <input type="search" id="docSearch" placeholder="Search by title, topic or date" autocomplete="off" spellcheck="false">
+      <kbd class="search-key" aria-hidden="true">/</kbd>
+    </label>
   </div>
 </section>
 
-<section class="reveal" style="padding-top:0;">
+<section class="cabinet" aria-label="Document folders">
   <div class="container">
-    <div class="tabs-container">
-      <button class="tab-btn active" data-category="activities" type="button">Activities</button>
-      <button class="tab-btn" data-category="short-quiz" type="button">Short quizzes</button>
-      <button class="tab-btn" data-category="long-quiz" type="button">Long quizzes</button>
-      <button class="tab-btn" data-category="exams" type="button">Exams</button>
-      <button class="tab-btn" data-category="certificates" type="button">Certificates</button>
+    <div class="folder-tabs" role="tablist" aria-label="Folders">
+      <button class="folder-tab active" role="tab" aria-selected="true" data-folder="all" type="button">All<span class="tab-count" data-count="all"></span></button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="activities" type="button">Activities<span class="tab-count" data-count="activities"></span></button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="short-quiz" type="button">Short quizzes<span class="tab-count" data-count="short-quiz"></span></button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="long-quiz" type="button">Long quizzes<span class="tab-count" data-count="long-quiz"></span></button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="exams" type="button">Exams<span class="tab-count" data-count="exams"></span></button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="certificates" type="button">Certificates<span class="tab-count" data-count="certificates"></span></button>
     </div>
 
-    <div class="tab-content active" data-category="activities">
-      <div class="tab-content-header">
+    <div class="folder" role="tabpanel" id="folderPanel">
+      <div class="folder-head">
         <div>
-          <h3>Activities</h3>
-          <p>Hands-on coursework, laboratory outputs, and coding assignments.</p>
+          <h2 id="folderTitle">All documents</h2>
+          <p class="folder-note" id="folderNote" aria-live="polite">Loading documents…</p>
         </div>
-        <button class="btn btn-small admin-only add-record-btn" type="button" data-category="activities" style="display:none;">+ Add activity</button>
-      </div>
-      <div class="record-list" data-list="activities">
-        <p class="loading-state">Loading…</p>
-      </div>
-    </div>
-
-    <div class="tab-content" data-category="short-quiz">
-      <div class="tab-content-header">
-        <div>
-          <h3>Short quizzes</h3>
-          <p>Regular assessments covering foundational topics and syntax.</p>
+        <div class="folder-tools">
+          <label class="select-field" for="docSort">
+            <span class="visually-hidden">Sort</span>
+            <select id="docSort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </label>
+          <button class="btn btn-small admin-only add-record-btn" type="button" style="display:none;">Add document</button>
         </div>
-        <button class="btn btn-small admin-only add-record-btn" type="button" data-category="short-quiz" style="display:none;">+ Add short quiz</button>
       </div>
-      <div class="record-list" data-list="short-quiz">
-        <p class="loading-state">Loading…</p>
-      </div>
-    </div>
-
-    <div class="tab-content" data-category="long-quiz">
-      <div class="tab-content-header">
-        <div>
-          <h3>Long quizzes</h3>
-          <p>Comprehensive departmental exams and major assessments.</p>
-        </div>
-        <button class="btn btn-small admin-only add-record-btn" type="button" data-category="long-quiz" style="display:none;">+ Add long quiz</button>
-      </div>
-      <div class="record-list" data-list="long-quiz">
-        <p class="loading-state">Loading…</p>
-      </div>
-    </div>
-    <div class="tab-content" data-category="exams">
-      <div class="tab-content-header">
-        <div>
-          <h3>Exams</h3>
-          <p>Midterms, finals, and other examination documents.</p>
-        </div>
-        <button class="btn btn-small admin-only add-record-btn" type="button" data-category="exams" style="display:none;">+ Add exam</button>
-      </div>
-      <div class="record-list" data-list="exams">
-        <p class="loading-state">Loading…</p>
-      </div>
-    </div>
-    <div class="tab-content" data-category="certificates">
-      <div class="tab-content-header">
-        <div>
-          <h3>Certificates</h3>
-          <p>Certificates of participation from programmes, seminars, and training.</p>
-        </div>
-        <button class="btn btn-small admin-only add-record-btn" type="button" data-category="certificates" style="display:none;">+ Add certificate</button>
-      </div>
-      <div class="record-list" data-list="certificates">
-        <p class="loading-state">Loading…</p>
+      <div class="sheet-grid" id="sheetGrid">
+        <div class="sheet sheet-skeleton" aria-hidden="true"></div>
+        <div class="sheet sheet-skeleton" aria-hidden="true"></div>
+        <div class="sheet sheet-skeleton" aria-hidden="true"></div>
+        <div class="sheet sheet-skeleton" aria-hidden="true"></div>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer id="contact">
   <div class="footer-cta">
@@ -130,7 +104,7 @@
 <!-- Login modal -->
 <div class="modal-overlay" id="loginModal">
   <div class="modal-box">
-    <button class="modal-close" type="button" data-close-modal="loginModal">&times;</button>
+    <button class="modal-close" type="button" data-close-modal="loginModal" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h3>Admin login</h3>
     <p class="modal-subtitle">Sign in to add, edit, or remove directory items.</p>
     <button type="button" id="googleLoginBtn" class="btn btn-ghost google-btn">
@@ -158,12 +132,11 @@
 <!-- Add / edit record modal -->
 <div class="modal-overlay" id="recordModal">
   <div class="modal-box">
-    <button class="modal-close" type="button" data-close-modal="recordModal">&times;</button>
-    <h3 id="recordModalTitle">Add item</h3>
-    <p class="modal-subtitle">This will appear in the directory once saved.</p>
+    <button class="modal-close" type="button" data-close-modal="recordModal" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h3 id="recordModalTitle">Add document</h3>
+    <p class="modal-subtitle">It appears in its folder as soon as it’s saved.</p>
     <form id="recordForm">
       <input type="hidden" id="recordId">
-      <input type="hidden" id="recordCategory">
       <input type="hidden" id="recordExistingFileURL">
       <input type="hidden" id="recordExistingFilePath">
       <div class="form-group">
@@ -174,9 +147,21 @@
         <label for="recordDesc">Description (optional)</label>
         <textarea id="recordDesc" placeholder="Short notes about this item"></textarea>
       </div>
-      <div class="form-group">
-        <label for="recordDate">Date</label>
-        <input type="date" id="recordDate" required>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="recordCategory">Folder</label>
+          <select id="recordCategory" required>
+            <option value="activities">Activities</option>
+            <option value="short-quiz">Short quizzes</option>
+            <option value="long-quiz">Long quizzes</option>
+            <option value="exams">Exams</option>
+            <option value="certificates">Certificates</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="recordDate">Date</label>
+          <input type="date" id="recordDate" required>
+        </div>
       </div>
       <div class="form-group">
         <label for="recordFile">File (PDF, Word doc, or image, optional)</label>
@@ -194,17 +179,17 @@
 
 <!-- Document viewer -->
 <div class="modal-overlay" id="viewerModal">
-  <div class="modal-box viewer-box">
+  <div class="modal-box viewer-box" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
     <div class="viewer-header">
       <div>
         <h3 id="viewerTitle">Document</h3>
         <span class="viewer-meta" id="viewerMeta"></span>
       </div>
-      <button class="modal-close" type="button" data-close-modal="viewerModal" style="position:static;">&times;</button>
+      <button class="modal-close" type="button" data-close-modal="viewerModal" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="viewer-body" id="viewerBody"></div>
     <div class="viewer-footer">
-      <a class="btn btn-small" id="viewerDownloadBtn" href="#" download>Download</a>
+      <a class="btn btn-small" id="viewerDownloadBtn" href="#" download>Download file</a>
       <a class="btn btn-ghost btn-small" id="viewerOpenBtn" href="#" target="_blank" rel="noreferrer">Open in new tab</a>
     </div>
   </div>

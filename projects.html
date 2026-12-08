@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#f6f6f2">
 <title>Projects — Neil Francis Espinosa</title>
 <meta name="description" content="Case studies and project write-ups from Neil Francis Espinosa, a Computer Science student building full-stack projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo">NE<span class="logo-dot">.</span></a>
+    <a href="index.html" class="logo">Neil Francis Espinosa</a>
     <ul class="nav-links">
       <li><a href="index.html" class="nav-link">Home</a></li>
       <li><a href="about.html" class="nav-link">About</a></li>
@@ -30,30 +31,32 @@
   </div>
 </nav>
 
-<section class="page-hero">
+<main id="main">
+<section class="page-head">
   <div class="container">
-    <div class="tab-content-header" style="margin-bottom:0;">
+    <div class="page-head-grid">
       <div>
-        <span class="kicker">Work</span>
         <h1>Projects</h1>
-        <p>Case studies from things I've built — populated as real projects are added, not filled with placeholders.</p>
+        <p class="page-lede">Things I’ve built, with links to the live site and the source code.</p>
       </div>
-      <button class="btn btn-small admin-only add-project-btn" type="button" style="display:none;">+ Add project</button>
+      <button class="btn btn-small admin-only add-project-btn" type="button" style="display:none;">Add project</button>
     </div>
   </div>
 </section>
 
-<section class="reveal" style="padding-top:0;">
+<section class="flush">
   <div class="container">
     <div id="caseStudyList" style="display:none;"></div>
 
     <div class="empty-state" id="projectsEmptyState">
-      <h3>Projects are taking shape.</h3>
-      <p>New projects and case studies will appear here as they're added. Once real records exist, this empty state is replaced automatically — nothing here is hard-coded.</p>
-      <button class="btn admin-only add-project-btn" type="button" style="display:none;">+ Add project</button>
+      <h2>Projects are taking shape.</h2>
+      <p>New projects will appear here as they’re added.</p>
+      <button class="btn admin-only add-project-btn" type="button" style="display:none;">Add project</button>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer id="contact">
   <div class="footer-cta">
@@ -72,7 +75,7 @@
 <!-- Login modal -->
 <div class="modal-overlay" id="loginModal">
   <div class="modal-box">
-    <button class="modal-close" type="button" data-close-modal="loginModal">&times;</button>
+    <button class="modal-close" type="button" data-close-modal="loginModal" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h3>Admin login</h3>
     <p class="modal-subtitle">Sign in to add, edit, or remove content.</p>
     <button type="button" id="googleLoginBtn" class="btn btn-ghost google-btn">
@@ -100,7 +103,7 @@
 <!-- Add / edit project modal (admin only) -->
 <div class="modal-overlay" id="projectModal">
   <div class="modal-box">
-    <button class="modal-close" type="button" data-close-modal="projectModal">&times;</button>
+    <button class="modal-close" type="button" data-close-modal="projectModal" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h3 id="projectModalTitle">Add project</h3>
     <p class="modal-subtitle">This will appear on the projects page once saved.</p>
     <form id="projectForm">

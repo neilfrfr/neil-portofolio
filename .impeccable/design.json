@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T10:37:34+00:00",
+  "title": "Design System: Neil Francis Espinosa — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Copier Paper",
+        "canonical": "oklch(97.2% 0.005 106)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#424240",
+          "#61615e",
+          "#82827f",
+          "#a5a5a2",
+          "#c9c9c7",
+          "#eeeeed"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "manila": {
+        "role": "neutral",
+        "displayName": "Manila",
+        "canonical": "oklch(89.1% 0.074 88)",
+        "tonalRamp": [
+          "#110a00",
+          "#2e2406",
+          "#4f401b",
+          "#715f31",
+          "#938051",
+          "#b4a47c",
+          "#d6c8a7",
+          "#f8eed4"
+        ]
+      },
+      "manila-deep": {
+        "role": "neutral",
+        "displayName": "Manila Crease",
+        "canonical": "oklch(85.2% 0.087 88)",
+        "tonalRamp": [
+          "#120900",
+          "#302300",
+          "#51400f",
+          "#745e25",
+          "#968047",
+          "#b7a374",
+          "#d8c8a1",
+          "#faeecf"
+        ]
+      },
+      "kraft": {
+        "role": "neutral",
+        "displayName": "Kraft Tab",
+        "canonical": "oklch(79.6% 0.086 81)",
+        "tonalRamp": [
+          "#140800",
+          "#332200",
+          "#543e11",
+          "#785c27",
+          "#9b7d49",
+          "#bba175",
+          "#dcc6a1",
+          "#fdeccf"
+        ]
+      },
+      "kraft-deep": {
+        "role": "neutral",
+        "displayName": "Kraft Edge",
+        "canonical": "oklch(73.9% 0.091 80)",
+        "tonalRamp": [
+          "#150800",
+          "#342100",
+          "#563d0c",
+          "#7b5b21",
+          "#9d7c44",
+          "#bda072",
+          "#dec69f",
+          "#ffecce"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(21.9% 0.012 85)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272521",
+          "#44423c",
+          "#64615a",
+          "#85827b",
+          "#a8a59e",
+          "#cbc9c4",
+          "#f0eeea"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Faded",
+        "canonical": "oklch(37.9% 0.030 83)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2a241b",
+          "#484134",
+          "#696050",
+          "#8a8170",
+          "#aca495",
+          "#cfc8bc",
+          "#f3eee4"
+        ]
+      },
+      "ink-on-manila": {
+        "role": "neutral",
+        "displayName": "Ink on Manila",
+        "canonical": "oklch(39.0% 0.057 82)",
+        "tonalRamp": [
+          "#110a01",
+          "#2e230f",
+          "#4e4026",
+          "#705f3e",
+          "#92805e",
+          "#b3a386",
+          "#d5c7af",
+          "#f8edda"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(87.9% 0.042 87)",
+        "tonalRamp": [
+          "#0f0b03",
+          "#2b2416",
+          "#4a412e",
+          "#6b6048",
+          "#8c8168",
+          "#aea48e",
+          "#d1c8b6",
+          "#f4eedf"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "oklch(77.7% 0.061 84)",
+        "tonalRamp": [
+          "#110a00",
+          "#2e230d",
+          "#4e4023",
+          "#705f3b",
+          "#92805b",
+          "#b3a383",
+          "#d5c8ad",
+          "#f8edd8"
+        ]
+      },
+      "preview-well": {
+        "role": "neutral",
+        "displayName": "Preview Well",
+        "canonical": "oklch(95.3% 0.017 88)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27251f",
+          "#45423a",
+          "#656157",
+          "#868278",
+          "#a8a59c",
+          "#ccc9c1",
+          "#f1eee8"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Stamp Violet",
+        "canonical": "oklch(43.2% 0.128 299)",
+        "tonalRamp": [
+          "#0f0321",
+          "#2b1947",
+          "#4a336f",
+          "#6b4f9b",
+          "#8c71c0",
+          "#ad97dc",
+          "#d0bef8",
+          "#f4e6ff"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Danger",
+        "canonical": "oklch(47.0% 0.164 29)",
+        "tonalRamp": [
+          "#240000",
+          "#4c0202",
+          "#781b14",
+          "#a63329",
+          "#ce584a",
+          "#ea8476",
+          "#ffafa2",
+          "#ffdbd0"
+        ]
+      },
+      "violet-wash": {
+        "role": "primary",
+        "displayName": "Violet Wash",
+        "canonical": "rgba(91, 60, 140, 0.12)",
+        "tonalRamp": [
+          "#0f0321",
+          "#2b1947",
+          "#4a336f",
+          "#6b4f9b",
+          "#8c71c0",
+          "#ad97dc",
+          "#d0bef8",
+          "#f4e6ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Inner page titles; Documents and the home name use tighter clamps."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads, footer CTA, case study titles, about lede."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Folder heads, project files, timeline roles, modals."
+      },
+      "sheet-title": {
+        "displayName": "Sheet Title",
+        "purpose": "Document titles on sheets."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy with tabular figures, 60 to 70ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tab counts, chips, sheet meta."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Courier Prime inside RECEIVED and STATUS stamps only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-rest",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 14px -6px rgba(0, 0, 0, 0.25)",
+        "purpose": "Sheets, cards, project files, search field at rest."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "0 2px 4px rgba(0, 0, 0, 0.12), 0 16px 32px -12px rgba(0, 0, 0, 0.38)",
+        "purpose": "Hovered or focused sheets, ID card, toast."
+      },
+      {
+        "name": "folder",
+        "value": "0 1px 0 #c9a466, 0 24px 40px -28px rgba(0, 0, 0, 0.45)",
+        "purpose": "Manila folder lip and drop."
+      },
+      {
+        "name": "modal",
+        "value": "0 30px 60px -20px rgba(0, 0, 0, 0.5)",
+        "purpose": "Dialogs and the document viewer."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgba(91, 60, 140, 0.12)",
+        "purpose": "Field focus, combined with the violet border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Sheet lift, tab lift, modal rise, toast, button lift."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "transform 0.3s, box-shadow 0.3s",
+        "purpose": "Sheet picks up 4px on hover or focus."
+      },
+      {
+        "name": "tab-lift",
+        "value": "transform 0.25s",
+        "purpose": "Inactive tab rises from 4px to 1px on hover."
+      },
+      {
+        "name": "stamp-press",
+        "value": "0.42s, scale 1.45 to 0.97 to 1, blur 1.5px to 0, 40ms stagger",
+        "purpose": "Stamps press in when the folder changes."
+      },
+      {
+        "name": "modal-rise",
+        "value": "0.35s, translateY 14px, opacity 0.4 to 1",
+        "purpose": "Dialog entry over a 0.2s scrim fade."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations to 0.01ms",
+        "purpose": "All animation and transition collapses under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "640px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "820px"
+      },
+      {
+        "name": "single-column",
+        "value": "960px"
+      },
+      {
+        "name": "container",
+        "value": "1240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Inked action: Browse all documents, Say hello, Log in.",
+      "html": "<button class=\"ds-btn\">Browse all documents</button>",
+      "css": ":host{--paper:#f6f6f2;--sheet:#fff;--manila:#efd9a3;--manila-deep:#e6cc8c;--kraft:#d9b77c;--kraft-deep:#c9a466;--ink:#1d1a14;--ink-2:#4a4130;--ink-on-manila:#54421f;--rule:#e3d6b8;--rule-strong:#c9b48a;--violet:#5b3c8c;--violet-wash:rgba(91,60,140,.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--shadow-sheet:0 1px 2px rgba(0,0,0,.12),0 4px 14px -6px rgba(0,0,0,.25);--shadow-lift:0 2px 4px rgba(0,0,0,.12),0 16px 32px -12px rgba(0,0,0,.38)}.ds-btn{font-family:'Work Sans',system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:4px;padding:12px 22px;font-weight:600;font-size:.9375rem;line-height:1.2;cursor:pointer;transition:background .2s,transform .2s var(--ease-out)}.ds-btn:hover{background:#000;transform:translateY(-1px)}.ds-btn:active{transform:translateY(0)}.ds-btn:focus-visible{outline:2px solid var(--violet);outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action outlined in Rule Strong.",
+      "html": "<button class=\"ds-btn-ghost\">All projects</button>",
+      "css": ":host{--paper:#f6f6f2;--sheet:#fff;--manila:#efd9a3;--manila-deep:#e6cc8c;--kraft:#d9b77c;--kraft-deep:#c9a466;--ink:#1d1a14;--ink-2:#4a4130;--ink-on-manila:#54421f;--rule:#e3d6b8;--rule-strong:#c9b48a;--violet:#5b3c8c;--violet-wash:rgba(91,60,140,.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--shadow-sheet:0 1px 2px rgba(0,0,0,.12),0 4px 14px -6px rgba(0,0,0,.25);--shadow-lift:0 2px 4px rgba(0,0,0,.12),0 16px 32px -12px rgba(0,0,0,.38)}.ds-btn-ghost{font-family:'Work Sans',system-ui,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--rule-strong);border-radius:4px;padding:8px 14px;font-weight:600;font-size:.875rem;cursor:pointer;transition:background .2s,border-color .2s}.ds-btn-ghost:hover{background:var(--sheet);border-color:var(--ink)}.ds-btn-ghost:focus-visible{outline:2px solid var(--violet);outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "The 52px document search with a slash keycap.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input type=\"search\" placeholder=\"Search by title, topic or date\"><kbd>/</kbd></label>",
+      "css": ":host{--paper:#f6f6f2;--sheet:#fff;--manila:#efd9a3;--manila-deep:#e6cc8c;--kraft:#d9b77c;--kraft-deep:#c9a466;--ink:#1d1a14;--ink-2:#4a4130;--ink-on-manila:#54421f;--rule:#e3d6b8;--rule-strong:#c9b48a;--violet:#5b3c8c;--violet-wash:rgba(91,60,140,.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--shadow-sheet:0 1px 2px rgba(0,0,0,.12),0 4px 14px -6px rgba(0,0,0,.25);--shadow-lift:0 2px 4px rgba(0,0,0,.12),0 16px 32px -12px rgba(0,0,0,.38)}.ds-search{font-family:'Work Sans',system-ui,sans-serif;display:flex;align-items:center;gap:12px;height:52px;max-width:520px;background:var(--sheet);border:1px solid var(--ink);border-radius:4px;padding:0 16px;box-shadow:var(--shadow-sheet);color:var(--ink-2);transition:box-shadow .2s}.ds-search:focus-within{box-shadow:0 0 0 3px var(--violet-wash),var(--shadow-sheet)}.ds-search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:1rem;color:var(--ink);caret-color:var(--violet)}.ds-search input:focus{outline:none}.ds-search input::placeholder{color:#7a6d52}.ds-search kbd{font:inherit;font-size:.75rem;border:1px solid var(--rule-strong);border-radius:3px;padding:1px 7px}.ds-search:focus-within kbd{display:none}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky paper bar with ink underline on the current page and the Admin outline.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\">Neil Francis Espinosa</a><div class=\"ds-links\"><a href=\"#\">Home</a><a href=\"#\">Projects</a><a href=\"#\" class=\"on\">Documents</a><button>Admin</button></div></nav>",
+      "css": ":host{--paper:#f6f6f2;--sheet:#fff;--manila:#efd9a3;--manila-deep:#e6cc8c;--kraft:#d9b77c;--kraft-deep:#c9a466;--ink:#1d1a14;--ink-2:#4a4130;--ink-on-manila:#54421f;--rule:#e3d6b8;--rule-strong:#c9b48a;--violet:#5b3c8c;--violet-wash:rgba(91,60,140,.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--shadow-sheet:0 1px 2px rgba(0,0,0,.12),0 4px 14px -6px rgba(0,0,0,.25);--shadow-lift:0 2px 4px rgba(0,0,0,.12),0 16px 32px -12px rgba(0,0,0,.38)}.ds-nav{font-family:'Work Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 24px;background:rgba(246,246,242,.86);border-bottom:1px solid var(--rule);color:var(--ink)}.ds-logo{font-weight:800;font-size:1.0625rem;letter-spacing:-.01em;text-decoration:none;color:inherit}.ds-links{display:flex;align-items:center;gap:24px}.ds-links a{font-size:.9375rem;font-weight:500;color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}.ds-links a:hover{color:var(--ink)}.ds-links a.on{color:var(--ink);border-bottom-color:var(--ink)}.ds-links a:focus-visible,.ds-links button:focus-visible{outline:2px solid var(--violet);outline-offset:3px}.ds-links button{font:inherit;font-size:.875rem;font-weight:500;background:none;border:1px solid var(--rule-strong);border-radius:4px;padding:6px 14px;cursor:pointer;color:var(--ink)}.ds-links button:hover{background:var(--sheet);border-color:var(--ink)}"
+    },
+    {
+      "name": "Folder Tabs and Folder",
+      "kind": "custom",
+      "refersTo": "folder",
+      "description": "Kraft tabs joined to the manila folder that holds the sheet grid.",
+      "html": "<div class=\"ds-cab\"><div class=\"ds-tabs\"><button class=\"ds-tab on\">All<span>18</span></button><button class=\"ds-tab\">Exams<span>4</span></button><button class=\"ds-tab\">Certificates<span>8</span></button></div><div class=\"ds-folder\"><strong>All documents</strong><p>18 documents, newest first.</p></div></div>",
+      "css": ":host{--paper:#f6f6f2;--sheet:#fff;--manila:#efd9a3;--manila-deep:#e6cc8c;--kraft:#d9b77c;--kraft-deep:#c9a466;--ink:#1d1a14;--ink-2:#4a4130;--ink-on-manila:#54421f;--rule:#e3d6b8;--rule-strong:#c9b48a;--violet:#5b3c8c;--violet-wash:rgba(91,60,140,.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--shadow-sheet:0 1px 2px rgba(0,0,0,.12),0 4px 14px -6px rgba(0,0,0,.25);--shadow-lift:0 2px 4px rgba(0,0,0,.12),0 16px 32px -12px rgba(0,0,0,.38)}.ds-cab{font-family:'Work Sans',system-ui,sans-serif;color:var(--ink)}.ds-tabs{display:flex;gap:4px;margin-bottom:-1px;position:relative;z-index:1;padding-top:6px}.ds-tab{display:inline-flex;align-items:baseline;gap:10px;font:inherit;font-weight:600;font-size:.9375rem;color:var(--ink);background:var(--kraft);border:1px solid var(--kraft-deep);border-bottom:0;border-radius:10px 10px 0 0;padding:12px 20px 11px;cursor:pointer;transform:translateY(4px);transition:background .2s,transform .25s var(--ease-out)}.ds-tab:hover{background:#e2c48e;transform:translateY(1px)}.ds-tab.on{background:var(--manila);border-color:var(--manila-deep);transform:none;padding-bottom:15px}.ds-tab:focus-visible{outline:2px solid var(--violet);outline-offset:-4px}.ds-tab span{font-size:.8125rem;font-weight:500;color:var(--ink-on-manila)}.ds-folder{background:var(--manila);border:1px solid var(--manila-deep);border-radius:0 10px 10px 10px;padding:32px;box-shadow:0 1px 0 var(--kraft-deep),0 24px 40px -28px rgba(0,0,0,.45)}.ds-folder strong{font-size:1.5rem;letter-spacing:-.02em}.ds-folder p{color:var(--ink-on-manila);font-size:.9375rem;margin:2px 0 0}"
+    },
+    {
+      "name": "Document Sheet with RECEIVED Stamp",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "A filed document: first-page preview, title, description, and a rotated violet stamp; lifts on hover.",
+      "html": "<article class=\"ds-sheet\"><button class=\"ds-open\"><div class=\"ds-prev\"><svg viewBox=\"0 0 24 24\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4\"/></svg></div><div class=\"ds-body\"><span class=\"ds-t\">Long Quiz 2: Algorithm Analysis</span><span class=\"ds-d\">Asymptotic notation and recurrences</span><span class=\"ds-m\">PDF</span></div></button><span class=\"ds-stamp\"><span>Received</span>14 OCT 2026</span></article>",
+      "css": ":host{--paper:#f6f6f2;--sheet:#fff;--manila:#efd9a3;--manila-deep:#e6cc8c;--kraft:#d9b77c;--kraft-deep:#c9a466;--ink:#1d1a14;--ink-2:#4a4130;--ink-on-manila:#54421f;--rule:#e3d6b8;--rule-strong:#c9b48a;--violet:#5b3c8c;--violet-wash:rgba(91,60,140,.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--shadow-sheet:0 1px 2px rgba(0,0,0,.12),0 4px 14px -6px rgba(0,0,0,.25);--shadow-lift:0 2px 4px rgba(0,0,0,.12),0 16px 32px -12px rgba(0,0,0,.38)}.ds-sheet{font-family:'Work Sans',system-ui,sans-serif;position:relative;width:260px;background:var(--sheet);box-shadow:var(--shadow-sheet);color:var(--ink);transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}.ds-sheet:hover,.ds-sheet:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-lift)}.ds-open{display:flex;flex-direction:column;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}.ds-open:focus-visible{outline:2px solid var(--violet);outline-offset:2px}.ds-prev{aspect-ratio:3/2;background:#f4efe3;border-bottom:1px solid var(--rule);display:grid;place-items:center;color:var(--ink-on-manila)}.ds-body{padding:16px 16px 24px;display:flex;flex-direction:column;gap:6px}.ds-t{font-size:1rem;font-weight:600;line-height:1.3;letter-spacing:-.01em}.ds-open:hover .ds-t{text-decoration:underline;text-underline-offset:3px}.ds-d{font-size:.875rem;color:var(--ink-2)}.ds-m{font-size:.8125rem;color:var(--ink-2);min-height:42px;display:flex;align-items:flex-end}.ds-stamp{position:absolute;bottom:14px;right:12px;display:flex;flex-direction:column;align-items:center;font-family:'Courier Prime','Courier New',monospace;font-weight:700;font-size:.75rem;line-height:1.25;letter-spacing:.04em;color:var(--violet);border:2px solid var(--violet);border-radius:3px;padding:4px 8px 3px;transform:rotate(-7deg);mix-blend-mode:multiply;pointer-events:none}.ds-stamp>span{font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid currentColor;margin-bottom:2px;padding-bottom:1px}"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Admin form input with violet focus.",
+      "html": "<label class=\"ds-field\"><span>Title</span><input placeholder=\"Activity 3: Sorting\"></label>",
+      "css": ":host{--paper:#f6f6f2;--sheet:#fff;--manila:#efd9a3;--manila-deep:#e6cc8c;--kraft:#d9b77c;--kraft-deep:#c9a466;--ink:#1d1a14;--ink-2:#4a4130;--ink-on-manila:#54421f;--rule:#e3d6b8;--rule-strong:#c9b48a;--violet:#5b3c8c;--violet-wash:rgba(91,60,140,.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--shadow-sheet:0 1px 2px rgba(0,0,0,.12),0 4px 14px -6px rgba(0,0,0,.25);--shadow-lift:0 2px 4px rgba(0,0,0,.12),0 16px 32px -12px rgba(0,0,0,.38)}.ds-field{font-family:'Work Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;max-width:320px;color:var(--ink)}.ds-field span{font-size:.875rem;font-weight:600}.ds-field input{font:inherit;font-size:.9375rem;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:4px;padding:10px 12px;color:var(--ink)}.ds-field input:hover{border-color:var(--ink)}.ds-field input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-wash)}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Tech and skill chips on project files and skill groups.",
+      "html": "<ul class=\"ds-chips\"><li>Firebase</li><li>JavaScript</li><li>HTML/CSS</li></ul>",
+      "css": ":host{--paper:#f6f6f2;--sheet:#fff;--manila:#efd9a3;--manila-deep:#e6cc8c;--kraft:#d9b77c;--kraft-deep:#c9a466;--ink:#1d1a14;--ink-2:#4a4130;--ink-on-manila:#54421f;--rule:#e3d6b8;--rule-strong:#c9b48a;--violet:#5b3c8c;--violet-wash:rgba(91,60,140,.12);--ease-out:cubic-bezier(0.16,1,0.3,1);--shadow-sheet:0 1px 2px rgba(0,0,0,.12),0 4px 14px -6px rgba(0,0,0,.25);--shadow-lift:0 2px 4px rgba(0,0,0,.12),0 16px 32px -12px rgba(0,0,0,.38)}.ds-chips{font-family:'Work Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}.ds-chips li{font-size:.8125rem;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:3px 9px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Faculty Submission Folders",
+    "overview": "The site is a faculty filing cabinet. Each document category is a manila folder with a kraft tab; each document is a plain white sheet filed inside it, showing its real first page under a title and a rotated violet RECEIVED date stamp. The ground is bright, cool office copier paper. Everything a professor needs to find a quiz or certificate sits on that one material metaphor, so recognition comes from the document itself rather than from decoration.\n\nDensity is calm and office-like: one sans family carries every word, ink is near-black and warm, and color is mostly the paper goods themselves (manila, kraft, white). Violet is ink from a rubber stamp and nothing else of consequence. Depth is physical: sheets cast a soft paper shadow and lift slightly when picked up. The world refuses the dark developer portfolio with a neon accent and the bare text list of links.",
+    "keyCharacteristics": [
+      "Cool office paper ground, manila folder fields, kraft tabs, white sheets.",
+      "Real first-page previews as the primary recognition device.",
+      "Violet stamp ink, Courier Prime, rotated, multiplied onto the sheet.",
+      "Work Sans for everything outside a stamp.",
+      "Square sheets; only folders and tabs carry the 10px corner."
+    ],
+    "rules": [
+      {
+        "name": "The Stamp Ink Rule",
+        "body": "Violet is rubber-stamp ink. It marks stamps, selection, focus and the signed-in Admin state; it never fills a button, a heading, a link or a background panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Goods Rule",
+        "body": "Surfaces are stationery: paper, sheet, manila, kraft, and the preview well that trays a document's first page. A new surface takes one of those, never a new tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typewriter Stays In The Stamp Rule",
+        "body": "Courier Prime appears only inside stamps and status marks. Every other word, including counts, dates in meta and keyboard hints, is Work Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Picked-Up Sheet Rule",
+        "body": "A sheet rises only in answer to the hand: hover or focus lifts it 4px over 0.3s on the out-expo curve. At rest everything lies flat on its folder.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do file every document as a white sheet inside a Manila folder, with its real first page as the preview.",
+      "Do date sheets with the violet RECEIVED stamp, rotated and multiplied, in Courier Prime.",
+      "Do keep sheets square; give the 10px corner only to folders and tabs.",
+      "Do lift sheets with the sheet-lift shadow on hover and focus only.",
+      "Do set notes and counts on manila or kraft in Ink on Manila, not Ink Faded.",
+      "Do make empty states finished: a white sheet with a dashed Rule Strong border, a plain sentence and an action."
+    ],
+    "donts": [
+      "Don't use violet as a button fill, heading color, link color or panel background.",
+      "Don't set Courier Prime outside a stamp or status mark.",
+      "Don't introduce surface tints beyond paper, sheet, manila, kraft and the preview well.",
+      "Don't build a dark developer portfolio with a neon accent, or reduce the directory to a plain text list of links."
+    ]
+  }
+}

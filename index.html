@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#f6f6f2">
 <title>Neil Francis Espinosa — Portfolio</title>
 <meta name="description" content="Neil Francis Espinosa is a Computer Science student building web projects, academic tools, and learning full-stack development along the way.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo">NE<span class="logo-dot">.</span></a>
+    <a href="index.html" class="logo">Neil Francis Espinosa</a>
     <ul class="nav-links">
       <li><a href="index.html" class="nav-link active">Home</a></li>
       <li><a href="about.html" class="nav-link">About</a></li>
@@ -30,79 +31,80 @@
   </div>
 </nav>
 
+<main id="main">
 <section id="hero">
   <div class="container hero-grid">
-    <div>
-      <span class="hero-status"><span class="dot"></span>Open to internship opportunities</span>
-      <h1 class="hero-name">Neil Francis<br>Espinosa</h1>
-      <p class="hero-tagline">Computer Science student & aspiring software engineer.</p>
+    <figure class="id-card" data-fallback-frame>
+      <img src="test.jpg" alt="Portrait of Neil Francis Espinosa" width="150" height="188" onerror="handleAssetFallback(this,'NE')">
+      <figcaption>
+        <span class="id-name">Espinosa, Neil Francis R.</span>
+        <span>BS CS · 2024–2028</span>
+      </figcaption>
+    </figure>
+    <div class="hero-copy">
+      <h1 class="hero-name">Neil Francis Espinosa</h1>
+      <p class="hero-tagline">Computer Science student &amp; aspiring software engineer at Cavite State University&nbsp;Silang, open to internship opportunities.</p>
       <p class="hero-desc">I build small, working things for the web while I learn — right now that means full-stack projects, a live Firebase-backed academic directory, and a habit of picking apart how software actually gets made.</p>
-      <div class="cta-row">
-        <a href="projects.html" class="btn">View projects</a>
-        <a href="documents.html" class="btn btn-ghost">View documents</a>
-      </div>
-    </div>
-    <div class="hero-portrait-frame" data-fallback-frame>
-      <img src="test.jpg" alt="Portrait of Neil Francis Espinosa" onerror="handleAssetFallback(this,'NE')">
     </div>
   </div>
 </section>
 
-<section id="about-teaser" class="reveal">
-  <div class="container about-grid">
-    <div>
-      <span class="kicker">About</span>
-      <p class="about-lede">Studying Computer Science at Cavite State University, and learning most of it by building.</p>
+<section id="academic-record">
+  <div class="container">
+    <nav class="folder-tabs" aria-label="Document folders">
+      <span class="folder-tab active" aria-current="true">Latest</span>
+      <a class="folder-tab" href="documents.html?folder=activities">Activities<span class="tab-count" data-home-count="activities"></span></a>
+      <a class="folder-tab" href="documents.html?folder=short-quiz">Short quizzes<span class="tab-count" data-home-count="short-quiz"></span></a>
+      <a class="folder-tab" href="documents.html?folder=long-quiz">Long quizzes<span class="tab-count" data-home-count="long-quiz"></span></a>
+      <a class="folder-tab" href="documents.html?folder=exams">Exams<span class="tab-count" data-home-count="exams"></span></a>
+      <a class="folder-tab" href="documents.html?folder=certificates">Certificates<span class="tab-count" data-home-count="certificates"></span></a>
+    </nav>
+    <div class="folder">
+      <div class="folder-head">
+        <div>
+          <h2>Academic record</h2>
+          <p class="folder-note">The four most recent documents. Click one to open it.</p>
+        </div>
+        <a href="documents.html" class="btn btn-small">Browse all documents</a>
+      </div>
+      <div class="sheet-grid" id="recentDocs">
+        <div class="sheet sheet-skeleton" aria-hidden="true"></div>
+        <div class="sheet sheet-skeleton" aria-hidden="true"></div>
+        <div class="sheet sheet-skeleton" aria-hidden="true"></div>
+        <div class="sheet sheet-skeleton" aria-hidden="true"></div>
+      </div>
     </div>
+  </div>
+</section>
+
+<section id="featured-projects">
+  <div class="container">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <a href="projects.html" class="btn btn-ghost btn-small">All projects</a>
+    </div>
+    <div class="project-preview-grid" id="featuredProjectsGrid" style="display:none;"></div>
+    <div class="empty-state" id="featuredEmptyState">
+      <h2>Projects are taking shape.</h2>
+      <p>New projects will appear here as they’re added.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about-teaser">
+  <div class="container about-grid">
+    <h2 class="about-lede">Studying Computer Science at Cavite State University, and learning most of it by building.</h2>
     <div class="about-copy">
       <p>I've been tinkering with hardware and software since high school — that habit of opening things up to see how they work has stuck, and it's still how I learn best.</p>
       <p>These days I'm focused on full-stack development: this site itself runs on <strong>Firebase</strong> for authentication and data, and <strong>Cloudinary</strong> for file storage, both wired up from scratch.</p>
-      <div class="cta-row" style="margin-top:22px;">
+      <div class="cta-row">
         <a href="about.html" class="btn btn-ghost btn-small">More about me</a>
+        <a href="experience.html" class="btn btn-ghost btn-small">Education &amp; experience</a>
       </div>
     </div>
   </div>
 </section>
-
-<section id="featured-projects" class="reveal">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="kicker">Selected work</span>
-        <h2>Featured projects</h2>
-      </div>
-      <a href="projects.html" class="btn btn-ghost btn-small">View all projects</a>
-    </div>
-
-    <div class="project-preview-grid" id="featuredProjectsGrid" style="display:none;"></div>
-
-    <div class="empty-state" id="featuredEmptyState">
-      <h3>Projects are taking shape.</h3>
-      <p>New projects and case studies will appear here as they're added — check back soon, or take a look at the academic work that's live today.</p>
-      <a href="documents.html" class="btn btn-ghost">View documents</a>
-    </div>
-  </div>
-</section>
-
-<section id="education-teaser" class="reveal">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="kicker">Education</span>
-        <h2>Currently studying</h2>
-      </div>
-      <a href="experience.html" class="btn btn-ghost btn-small">Full timeline</a>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <span class="period">2024 — Present (Expected 2028)</span>
-        <h3>Bachelor of Science in Computer Science</h3>
-        <span class="org">Cavite State University — Silang</span>
-        <p>Coursework spans Data Structures & Algorithms, Operating Systems, Database Management Systems, Software Engineering, Web Development, and Discrete Mathematics.</p>
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer id="contact">
   <div class="footer-cta">
@@ -121,7 +123,7 @@
 <!-- Admin login modal -->
 <div class="modal-overlay" id="loginModal">
   <div class="modal-box">
-    <button class="modal-close" type="button" data-close-modal="loginModal">&times;</button>
+    <button class="modal-close" type="button" data-close-modal="loginModal" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h3>Admin login</h3>
     <p class="modal-subtitle">Sign in to add, edit, or remove content.</p>
     <button type="button" id="googleLoginBtn" class="btn btn-ghost google-btn">

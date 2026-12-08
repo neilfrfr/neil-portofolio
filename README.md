@@ -8,7 +8,8 @@ A multi-page personal portfolio with a live, editable directory of Activities, S
 
 ## What changed in this redesign
 
-- **Visual redesign** — dark, editorial visual direction with Space Grotesk / Inter / JetBrains Mono, a restrained lime accent, and real motion only where it earns its place.
+- **Visual design** — a "faculty submission folders" look: office-paper ground, manila folders with kraft tabs, white document sheets showing each file's real first page (rendered by Cloudinary), and a violet RECEIVED date stamp. Work Sans throughout, Courier Prime only in stamps. Design system recorded in `DESIGN.md`; product context in `PRODUCT.md`.
+- **Documents directory** — one folder view with tabs (All, Activities, Short quizzes, Long quizzes, Exams, Certificates) and counts, search (press `/`), sort (newest, oldest, title A–Z), and shareable links like `documents.html?folder=certificates&q=hci`. The home page leads with the four latest documents.
 - **Multi-page structure** — `index.html`, `about.html`, `projects.html`, `experience.html`, `documents.html`, sharing one nav, one footer, and one stylesheet.
 - **In-site document viewer** — clicking a document title now opens a modal instead of navigating away: PDFs render in an iframe, images render inline, DOC/DOCX show a clear "preview unavailable" fallback with Download and Open-in-new-tab actions. Every file keeps both of those actions regardless of type.
 - **A new `projects` Firestore collection**, wired up the same way `records` already was (Cloudinary image upload optional, admin-only add/edit/delete, live sync). It starts empty — nothing is pre-populated — so `projects.html` and the homepage's featured section show a designed empty state until you add real projects.

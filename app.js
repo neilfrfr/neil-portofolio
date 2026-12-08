@@ -38,7 +38,7 @@ const { showToast, openModal, closeModal } = window.Site || {
 let allRecords = [];      // everything currently in the "records" collection, kept in sync live
 let allProjects = [];     // everything currently in the "projects" collection, kept in sync live
 let isAdmin = false;
-let activeCategory = "activities";
+let activeCategory = "all";
 
 // ---------- DOM refs that exist on every page (nav + login modal) ----------
 const adminNavBtn = document.getElementById("adminNavBtn");
@@ -185,105 +185,296 @@ function detectFileType(fileName, url) {
 
 const CATEGORY_LABELS = {
   activities: "Activity",
-  "short-quiz": "Short Quiz",
-  "long-quiz": "Long Quiz",
+  "short-quiz": "Short quiz",
+  "long-quiz": "Long quiz",
   exams: "Exam",
   certificates: "Certificate"
 };
+const FOLDER_TITLES = {
+  all: "All documents",
+  activities: "Activities",
+  "short-quiz": "Short quizzes",
+  "long-quiz": "Long quizzes",
+  exams: "Exams",
+  certificates: "Certificates"
+};
+const FOLDERS = Object.keys(FOLDER_TITLES);
 
 // ================================================================
-// Tabs (documents.html)
+// Small shared helpers
 // ================================================================
-document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    activeCategory = btn.dataset.category;
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
-    document.querySelector(`.tab-content[data-category="${activeCategory}"]`).classList.add("active");
+const ICONS = {
+  edit: '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  trash: '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+  file: '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>',
+  external: '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function formatDate(iso, style = "short") {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return iso || "";
+  const month = MONTHS[Number(m[2]) - 1];
+  return style === "stamp" ? `${Number(m[3])} ${month.toUpperCase()} ${m[1]}` : `${month} ${Number(m[3])}, ${m[1]}`;
+}
+
+// Cloudinary renders a PDF's first page (or a smaller image) on the fly.
+function thumbnailFor(record) {
+  const url = record.fileURL || "";
+  const type = detectFileType(record.fileName, url);
+  const isCloudinary = /res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(url);
+  if (type === "pdf" && isCloudinary) {
+    return url.replace("/image/upload/", "/image/upload/pg_1,w_520,c_limit,q_auto/").replace(/\.pdf(\?.*)?$/i, ".jpg");
+  }
+  if (type === "image") {
+    return isCloudinary ? url.replace("/image/upload/", "/image/upload/w_520,c_limit,q_auto,f_auto/") : url;
+  }
+  return null;
+}
+function fileKind(record) {
+  if (!record.fileURL) return "No file";
+  const type = detectFileType(record.fileName, record.fileURL);
+  return { pdf: "PDF", image: "Image", doc: "Word document" }[type] || "File";
+}
+
+// ================================================================
+// Documents directory (documents.html): folders, search, sort
+// ================================================================
+const sheetGrid = document.getElementById("sheetGrid");
+const docSearch = document.getElementById("docSearch");
+const docSort = document.getElementById("docSort");
+const folderTitle = document.getElementById("folderTitle");
+const folderNote = document.getElementById("folderNote");
+let recordsLoaded = false;
+let stampPress = false;
+
+if (sheetGrid) {
+  const params = new URLSearchParams(location.search);
+  const startFolder = params.get("folder");
+  if (FOLDERS.includes(startFolder)) activeCategory = startFolder;
+  else activeCategory = "all";
+  if (docSearch && params.get("q")) docSearch.value = params.get("q");
+
+  document.querySelectorAll(".folder-tab[data-folder]").forEach((tab) => {
+    tab.addEventListener("click", () => setFolder(tab.dataset.folder));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const tabs = [...document.querySelectorAll(".folder-tab[data-folder]")];
+      const i = tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1);
+      const next = tabs[(i + tabs.length) % tabs.length];
+      next.focus();
+      setFolder(next.dataset.folder);
+    });
   });
-});
+  if (docSearch) {
+    docSearch.addEventListener("input", () => { syncUrl(); renderDirectory(); });
+    document.addEventListener("keydown", (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+      if (e.key === "/" && !typing && !document.querySelector(".modal-overlay.active")) {
+        e.preventDefault();
+        docSearch.focus();
+      }
+    });
+  }
+  if (docSort) docSort.addEventListener("change", renderDirectory);
+  sheetGrid.addEventListener("click", (e) => {
+    const clear = e.target.closest("[data-clear-search]");
+    if (clear) { docSearch.value = ""; syncUrl(); renderDirectory(); docSearch.focus(); }
+    const all = e.target.closest("[data-search-all]");
+    if (all) setFolder("all");
+  });
+  markActiveTab();
+}
+
+function setFolder(folder) {
+  if (!FOLDERS.includes(folder)) return;
+  activeCategory = folder;
+  stampPress = true;
+  markActiveTab();
+  syncUrl();
+  renderDirectory();
+}
+function markActiveTab() {
+  let active = null;
+  document.querySelectorAll(".folder-tab[data-folder]").forEach((t) => {
+    const on = t.dataset.folder === activeCategory;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on) active = t;
+  });
+  // Scroll only the tab row (never the page) so the joined tab is always visible.
+  const row = active && active.parentElement;
+  if (row && row.scrollWidth > row.clientWidth) {
+    const left = active.offsetLeft - row.offsetLeft;
+    const right = left + active.offsetWidth;
+    if (left < row.scrollLeft) row.scrollLeft = left - 8;
+    else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth + 32;
+  }
+}
+function syncUrl() {
+  const params = new URLSearchParams();
+  if (activeCategory !== "all") params.set("folder", activeCategory);
+  const q = docSearch ? docSearch.value.trim() : "";
+  if (q) params.set("q", q);
+  const qs = params.toString();
+  history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+}
+
+function matchesQuery(record, q) {
+  if (!q) return true;
+  const hay = [record.title, record.description, record.date, formatDate(record.date), CATEGORY_LABELS[record.category], record.fileName]
+    .join(" ").toLowerCase();
+  return q.toLowerCase().split(/\s+/).every((word) => hay.includes(word));
+}
+function sortRecords(items) {
+  const mode = docSort ? docSort.value : "newest";
+  const byTitle = (a, b) => (a.title || "").localeCompare(b.title || "", undefined, { numeric: true });
+  return [...items].sort((a, b) => {
+    if (mode === "title") return byTitle(a, b);
+    const d = (a.date || "").localeCompare(b.date || "");
+    return (mode === "oldest" ? d : -d) || byTitle(a, b);
+  });
+}
 
 // ================================================================
-// Live data sync — records (documents.html)
+// Live data sync — records (documents.html + recent list on index.html)
 // ================================================================
-if (document.querySelector(".record-list")) {
+const recentDocs = document.getElementById("recentDocs");
+if (sheetGrid || recentDocs) {
   onSnapshot(
     recordsCol,
     (snapshot) => {
       allRecords = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      recordsLoaded = true;
       renderAllTabs();
     },
     (err) => {
       console.error("Failed to load records:", err);
-      document.querySelectorAll(".record-list").forEach((list) => {
-        list.innerHTML = `<p class="empty-state compact">Couldn't load items. Check your Firebase config and Firestore rules.</p>`;
-      });
+      const msg = `<div class="empty-state compact"><h3>Documents couldn’t load.</h3><p>Check your connection and refresh the page.</p></div>`;
+      if (sheetGrid) { sheetGrid.innerHTML = msg; folderNote.textContent = ""; }
+      if (recentDocs) recentDocs.innerHTML = msg;
     }
   );
 }
 
 function renderAllTabs() {
-  ["activities", "short-quiz", "long-quiz", "exams", "certificates"].forEach(renderCategory);
+  renderDirectory();
+  renderRecent();
 }
 function renderActiveTab() {
-  renderCategory(activeCategory);
+  renderDirectory();
 }
 
 const EMPTY_COPY = {
+  all: "No documents yet. Uploaded documents will appear here.",
   activities: "No activities yet. Uploaded activities will appear here.",
-  "short-quiz": "No short quizzes yet. Your uploaded quizzes will appear here.",
-  "long-quiz": "No long quizzes yet. Your uploaded quizzes will appear here.",
+  "short-quiz": "No short quizzes yet. Uploaded quizzes will appear here.",
+  "long-quiz": "No long quizzes yet. Uploaded quizzes will appear here.",
   exams: "No exams yet. Uploaded exams will appear here.",
   certificates: "No certificates yet. Uploaded certificates will appear here."
 };
 
-function renderCategory(category) {
-  const list = document.querySelector(`.record-list[data-list="${category}"]`);
-  if (!list) return;
+function renderDirectory() {
+  if (!sheetGrid || !recordsLoaded) return;
 
-  const items = allRecords
-    .filter((r) => r.category === category)
-    .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const key = el.dataset.count;
+    const n = key === "all" ? allRecords.length : allRecords.filter((r) => r.category === key).length;
+    el.textContent = n;
+  });
 
+  const q = docSearch ? docSearch.value.trim() : "";
+  const inFolder = allRecords.filter((r) => activeCategory === "all" || r.category === activeCategory);
+  const items = sortRecords(inFolder.filter((r) => matchesQuery(r, q)));
+
+  folderTitle.textContent = FOLDER_TITLES[activeCategory];
+  const noun = (n) => `${n} document${n === 1 ? "" : "s"}`;
+  folderNote.textContent = q ? `${noun(items.length)} matching “${q}”` : noun(items.length);
+
+  if (inFolder.length === 0) {
+    sheetGrid.innerHTML = `<div class="empty-state compact"><p>${EMPTY_COPY[activeCategory]}</p></div>`;
+    return;
+  }
   if (items.length === 0) {
-    list.innerHTML = `<div class="empty-state compact"><p style="margin-bottom:0;">${EMPTY_COPY[category] || "Nothing here yet."}</p></div>`;
+    const elsewhere = activeCategory !== "all" && allRecords.some((r) => matchesQuery(r, q));
+    sheetGrid.innerHTML = `
+      <div class="empty-state compact">
+        <h3>Nothing in ${escapeHtml(FOLDER_TITLES[activeCategory])} matches “${escapeHtml(q)}”.</h3>
+        <p>${elsewhere ? "There are matches in other folders." : "Try a shorter word, a topic, or a month like “Nov”."}</p>
+        <div class="cta-row">
+          ${elsewhere ? `<button class="btn btn-small" type="button" data-search-all>Search all folders</button>` : ""}
+          <button class="btn btn-ghost btn-small" type="button" data-clear-search>Clear search</button>
+        </div>
+      </div>`;
     return;
   }
 
-  list.innerHTML = items.map((item) => {
-    const titleHtml = item.fileURL
-      ? `<button type="button" class="record-title-btn" data-view-id="${item.id}">${escapeHtml(item.title)}</button>`
-      : `<span class="record-title-plain">${escapeHtml(item.title)}</span>`;
+  sheetGrid.innerHTML = items.map((item, i) => renderSheet(item, i)).join("");
+  if (stampPress) {
+    sheetGrid.classList.remove("pressing");
+    void sheetGrid.offsetWidth;
+    sheetGrid.classList.add("pressing");
+    stampPress = false;
+  }
+  sheetGrid.querySelectorAll("img[data-thumb]").forEach((img) => {
+    img.addEventListener("error", () => img.closest(".sheet-preview").classList.add("no-thumb"), { once: true });
+  });
+}
 
-    const descHtml = item.description
-      ? `<div class="record-desc">${escapeHtml(item.description)}</div>`
-      : "";
+function renderSheet(item, i = 0) {
+  const thumb = item.fileURL ? thumbnailFor(item) : null;
+  const preview = thumb
+    ? `<img data-thumb src="${escapeAttr(thumb)}" alt="" loading="lazy" decoding="async">`
+    : "";
+  const label = item.fileURL ? fileKind(item) : "No file attached";
+  const meta = [CATEGORY_LABELS[item.category] || "Document", label].join(" · ");
 
-    const dateHtml = item.date
-      ? `<span class="record-date">${escapeHtml(item.date)}</span>`
-      : "";
-
-    const adminActions = isAdmin
-      ? `<div class="record-actions">
-           <button class="icon-btn" type="button" title="Edit" data-edit-id="${item.id}">✎</button>
-           <button class="icon-btn danger" type="button" title="Delete" data-delete-id="${item.id}">🗑</button>
-         </div>`
-      : "";
-
-    return `
-      <div class="record-card">
-        <div class="record-main">
-          <span class="record-icon">${item.fileURL ? "📄" : "📝"}</span>
-          <div>
-            ${titleHtml}
-            ${descHtml}
-            ${dateHtml}
-          </div>
-        </div>
-        ${adminActions}
+  const inner = `
+      <div class="sheet-preview${thumb ? "" : " no-thumb"}${detectFileType(item.fileName, item.fileURL) === "image" ? " is-image" : ""}">
+        ${preview}
+        <span class="sheet-placeholder">${ICONS.file}<span>${escapeHtml(label)}</span></span>
+      </div>
+      <div class="sheet-body">
+        <h3 class="sheet-title">${escapeHtml(item.title)}</h3>
+        ${item.description ? `<p class="sheet-desc">${escapeHtml(item.description)}</p>` : ""}
+        <p class="sheet-meta">${escapeHtml(meta)}</p>
       </div>`;
-  }).join("");
+
+  const body = item.fileURL
+    ? `<button type="button" class="sheet-open" data-view-id="${item.id}" aria-label="Open ${escapeAttr(item.title)}">${inner}</button>`
+    : `<div class="sheet-open is-static">${inner}</div>`;
+
+  const stamp = item.date
+    ? `<span class="stamp" style="--tilt:${[-7, -4, -9, -5][i % 4]}deg;--i:${Math.min(i, 12)}" aria-label="Received ${escapeAttr(formatDate(item.date))}"><span>Received</span>${escapeHtml(formatDate(item.date, "stamp"))}</span>`
+    : "";
+
+  const adminActions = isAdmin
+    ? `<div class="sheet-actions">
+         <button class="icon-btn" type="button" title="Edit" aria-label="Edit ${escapeAttr(item.title)}" data-edit-id="${item.id}">${ICONS.edit}</button>
+         <button class="icon-btn danger" type="button" title="Delete" aria-label="Delete ${escapeAttr(item.title)}" data-delete-id="${item.id}">${ICONS.trash}</button>
+       </div>`
+    : "";
+
+  return `<article class="sheet">${body}${stamp}${adminActions}</article>`;
+}
+
+// Home page: the four most recent documents
+function renderRecent() {
+  if (!recentDocs) return;
+  const items = sortRecords(allRecords).slice(0, 4);
+  if (items.length === 0) {
+    recentDocs.innerHTML = `<div class="empty-state compact"><p>${EMPTY_COPY.all}</p></div>`;
+    return;
+  }
+  recentDocs.innerHTML = items.map((item, i) => renderSheet(item, i)).join("");
+  recentDocs.querySelectorAll("img[data-thumb]").forEach((img) => {
+    img.addEventListener("error", () => img.closest(".sheet-preview").classList.add("no-thumb"), { once: true });
+  });
+  document.querySelectorAll("[data-home-count]").forEach((el) => {
+    const key = el.dataset.homeCount;
+    el.textContent = allRecords.filter((r) => r.category === key).length;
+  });
 }
 
 // ================================================================
@@ -293,7 +484,7 @@ function openViewer(record) {
   if (!viewerModal || !record || !record.fileURL) return;
 
   viewerTitle.textContent = record.title || "Untitled";
-  viewerMeta.textContent = `${CATEGORY_LABELS[record.category] || "Document"}${record.date ? " · " + record.date : ""}`;
+  viewerMeta.textContent = `${CATEGORY_LABELS[record.category] || "Document"}${record.date ? " · " + formatDate(record.date) : ""}`;
   viewerDownloadBtn.href = record.fileURL;
   viewerDownloadBtn.setAttribute("download", record.fileName || "");
   viewerOpenBtn.href = record.fileURL;
@@ -309,7 +500,8 @@ function openViewer(record) {
   } else {
     viewerBody.innerHTML = `
       <div class="viewer-fallback">
-        <p>Preview isn't available for this file type. Use the buttons below to download it or open it in a new tab.</p>
+        ${ICONS.file}
+        <p>This file type can’t be previewed in the browser. Download it or open it in a new tab.</p>
       </div>`;
   }
 
@@ -317,9 +509,9 @@ function openViewer(record) {
 }
 
 document.addEventListener("click", (e) => {
-  const viewId = e.target.dataset.viewId;
-  if (viewId) {
-    const record = allRecords.find((r) => r.id === viewId);
+  const trigger = e.target.closest("[data-view-id]");
+  if (trigger) {
+    const record = allRecords.find((r) => r.id === trigger.dataset.viewId);
     if (record) openViewer(record);
   }
 });
@@ -347,12 +539,12 @@ async function uploadToCloudinary(file) {
 // Add / edit record (documents.html)
 // ================================================================
 document.querySelectorAll(".add-record-btn").forEach((btn) => {
-  btn.addEventListener("click", () => openRecordModal({ category: btn.dataset.category }));
+  btn.addEventListener("click", () => openRecordModal({ category: activeCategory === "all" ? "activities" : activeCategory }));
 });
 
 document.addEventListener("click", (e) => {
-  const editId = e.target.dataset.editId;
-  const deleteId = e.target.dataset.deleteId;
+  const editId = e.target.closest("[data-edit-id]")?.dataset.editId;
+  const deleteId = e.target.closest("[data-delete-id]")?.dataset.deleteId;
   if (editId) {
     const record = allRecords.find((r) => r.id === editId);
     if (record) openRecordModal(record);
@@ -375,8 +567,8 @@ function openRecordModal(record) {
   document.getElementById("recordDate").value = record.date || "";
 
   const isEdit = !!record.id;
-  recordModalTitle.textContent = isEdit ? "Edit item" : "Add item";
-  recordSubmitBtn.textContent = isEdit ? "Save changes" : "Save item";
+  recordModalTitle.textContent = isEdit ? "Edit document" : "Add document";
+  recordSubmitBtn.textContent = isEdit ? "Save changes" : "Save document";
   currentFileNote.textContent = isEdit && record.fileName
     ? `Current file: ${record.fileName} (choose a new file only if you want to replace it)`
     : "";
@@ -426,17 +618,17 @@ if (recordForm) {
 
       if (id) {
         await updateDoc(doc(db, "records", id), payload);
-        showToast("Item updated.");
+        showToast("Document updated.");
       } else {
         payload.createdAt = serverTimestamp();
         await addDoc(recordsCol, payload);
-        showToast("Item added.");
+        showToast("Document added.");
       }
 
       closeModal(recordModal);
     } catch (err) {
       console.error(err);
-      recordError.textContent = "Couldn't save this item. Please try again.";
+      recordError.textContent = "Couldn’t save this document. Check your connection and try again.";
       recordError.classList.add("active");
     } finally {
       recordSubmitBtn.disabled = false;
@@ -452,10 +644,10 @@ async function handleDeleteRecord(id) {
 
   try {
     await deleteDoc(doc(db, "records", id));
-    showToast("Item deleted.");
+    showToast("Document deleted.");
   } catch (err) {
     console.error(err);
-    showToast("Couldn't delete this item.");
+    showToast("Couldn’t delete this document. Try again.");
   }
 }
 
@@ -501,7 +693,7 @@ function renderProjects() {
     } else {
       caseStudyList.style.display = "";
       if (projectsEmptyState) projectsEmptyState.style.display = "none";
-      caseStudyList.innerHTML = sorted.map(renderCaseStudy).join("");
+      caseStudyList.innerHTML = sorted.map((p) => renderCaseStudy(p)).join("");
     }
   }
 }
@@ -510,58 +702,66 @@ function techList(project) {
   return Array.isArray(project.technologies) ? project.technologies : [];
 }
 
+function statusClass(status) {
+  const s = (status || "").toLowerCase();
+  if (s.includes("progress")) return "is-progress";
+  if (s.includes("complete")) return "is-done";
+  return "is-archived";
+}
+
 function renderFeaturedCard(project) {
   const techs = techList(project).slice(0, 4)
-    .map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("");
+    .map((t) => `<li>${escapeHtml(t)}</li>`).join("");
   return `
-    <div class="project-preview-card">
-      ${project.status ? `<span class="status">${escapeHtml(project.status)}</span>` : ""}
-      <h3>${escapeHtml(project.title)}</h3>
+    <article class="project-file">
+      <div class="project-file-head">
+        <h3>${escapeHtml(project.title)}</h3>
+        ${project.status ? `<span class="status-mark ${statusClass(project.status)}">${escapeHtml(project.status)}</span>` : ""}
+      </div>
       <p>${escapeHtml(project.description || "")}</p>
-      <div class="tech-row">${techs}</div>
+      ${techs ? `<ul class="tech-row">${techs}</ul>` : ""}
       ${projectLinks(project)}
-    </div>`;
+    </article>`;
 }
 
 function projectLinks(project) {
   const links = [
-    project.link ? `<a class="btn btn-ghost btn-small" href="${escapeAttr(project.link)}" target="_blank" rel="noreferrer">View live</a>` : "",
-    project.repoLink ? `<a class="btn btn-ghost btn-small" href="${escapeAttr(project.repoLink)}" target="_blank" rel="noreferrer">Repository</a>` : ""
+    project.link ? `<a class="btn btn-small" href="${escapeAttr(project.link)}" target="_blank" rel="noreferrer">View live site ${ICONS.external}</a>` : "",
+    project.repoLink ? `<a class="btn btn-ghost btn-small" href="${escapeAttr(project.repoLink)}" target="_blank" rel="noreferrer">Source on GitHub ${ICONS.external}</a>` : ""
   ].join("");
   return links ? `<div class="case-links">${links}</div>` : "";
 }
 
-function renderCaseStudy(project, index) {
+function renderCaseStudy(project) {
   const techs = techList(project)
-    .map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("");
+    .map((t) => `<li>${escapeHtml(t)}</li>`).join("");
 
   const thumb = project.imageURL
-    ? `<div class="case-thumb"><img src="${escapeAttr(project.imageURL)}" alt="${escapeAttr(project.title)} preview"></div>`
+    ? `<div class="case-thumb"><img src="${escapeAttr(project.imageURL)}" alt="${escapeAttr(project.title)} screenshot" loading="lazy"></div>`
     : "";
 
   const adminActions = isAdmin
-    ? `<div class="case-actions">
-         <button class="icon-btn" type="button" title="Edit" data-edit-project-id="${project.id}">✎</button>
-         <button class="icon-btn danger" type="button" title="Delete" data-delete-project-id="${project.id}">🗑</button>
+    ? `<div class="sheet-actions">
+         <button class="icon-btn" type="button" title="Edit" aria-label="Edit ${escapeAttr(project.title)}" data-edit-project-id="${project.id}">${ICONS.edit}</button>
+         <button class="icon-btn danger" type="button" title="Delete" aria-label="Delete ${escapeAttr(project.title)}" data-delete-project-id="${project.id}">${ICONS.trash}</button>
        </div>`
     : "";
 
+  const facts = [project.category, project.date ? formatDate(project.date) : ""].filter(Boolean)
+    .map((f) => `<span>${escapeHtml(f)}</span>`).join("");
+
   return `
-    <article class="case-study">
-      <div class="case-index">${String(index + 1).padStart(2, "0")}</div>
+    <article class="case-study${thumb ? " has-thumb" : ""}">
       <div class="case-body">
-        <div class="status-row">
-          ${project.status ? `<span class="status-pill ${project.status.toLowerCase().includes("progress") ? "live" : ""}">${escapeHtml(project.status)}</span>` : ""}
-          ${project.category ? `<span class="status-pill">${escapeHtml(project.category)}</span>` : ""}
-          ${project.date ? `<span class="status-pill">${escapeHtml(project.date)}</span>` : ""}
-        </div>
+        <div class="case-facts">${facts}</div>
         <h3>${escapeHtml(project.title)}</h3>
         <p class="case-desc">${escapeHtml(project.description || "")}</p>
-        <div class="tech-row">${techs}</div>
+        ${techs ? `<ul class="tech-row">${techs}</ul>` : ""}
         ${projectLinks(project)}
-        ${thumb}
-        ${adminActions}
       </div>
+      ${thumb}
+      ${project.status ? `<span class="stamp stamp-status ${statusClass(project.status)}" style="--tilt:-6deg"><span>Status</span>${escapeHtml(project.status.toUpperCase())}</span>` : ""}
+      ${adminActions}
     </article>`;
 }
 
@@ -573,8 +773,8 @@ addProjectBtns.forEach((btn) => {
 });
 
 document.addEventListener("click", (e) => {
-  const editId = e.target.dataset.editProjectId;
-  const deleteId = e.target.dataset.deleteProjectId;
+  const editId = e.target.closest("[data-edit-project-id]")?.dataset.editProjectId;
+  const deleteId = e.target.closest("[data-delete-project-id]")?.dataset.deleteProjectId;
   if (editId) {
     const project = allProjects.find((p) => p.id === editId);
     if (project) openProjectModal(project);

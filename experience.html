@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#f6f6f2">
 <title>Experience — Neil Francis Espinosa</title>
 <meta name="description" content="Education and experience timeline for Neil Francis Espinosa, Computer Science student at Cavite State University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo">NE<span class="logo-dot">.</span></a>
+    <a href="index.html" class="logo">Neil Francis Espinosa</a>
     <ul class="nav-links">
       <li><a href="index.html" class="nav-link">Home</a></li>
       <li><a href="about.html" class="nav-link">About</a></li>
@@ -30,20 +31,20 @@
   </div>
 </nav>
 
-<section class="page-hero">
+<main id="main">
+<section class="page-head">
   <div class="container">
-    <span class="kicker">Timeline</span>
     <h1>Education & experience</h1>
     <p>Leadership, an active internship, and the education behind them.</p>
   </div>
 </section>
 
-<section class="reveal" style="padding-top:0;">
+<section class="flush">
   <div class="container">
     <div class="timeline">
       <div class="timeline-item">
         <span class="period">July 2026 — Present</span>
-        <h3>Chief Events Officer</h3>
+        <h2>Chief Events Officer</h2>
         <span class="org">START-DOST</span>
         <ul>
           <li>Led and conducted 3 technology-focused events for DOST-SEI scholars, overseeing program development, logistics, coordination, and execution from planning through post-event evaluation.</li>
@@ -55,19 +56,21 @@
       </div>
       <div class="timeline-item">
         <span class="period">Aug 22 – Nov 21, 2026</span>
-        <h3>AI Solution Development Track — Intern</h3>
+        <h2>AI Solution Development Track — Intern</h2>
         <span class="org">Eskwelabs Innovation Fellowship, Cohort 11</span>
         <p>A hands-on internship at the intersection of AI tools, software development, and technical and non-technical learning. Created and developed Advisor Console, shipped as the program's real-problem deliverable.</p>
       </div>
       <div class="timeline-item">
         <span class="period">2024 — Present (Expected 2028)</span>
-        <h3>Bachelor of Science in Computer Science</h3>
+        <h2>Bachelor of Science in Computer Science</h2>
         <span class="org">Cavite State University — Silang</span>
         <p>Relevant coursework: Data Structures &amp; Algorithms, Operating Systems, Database Management Systems, Software Engineering, Web Development, Discrete Mathematics.</p>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer id="contact">
   <div class="footer-cta">
@@ -85,7 +88,7 @@
 
 <div class="modal-overlay" id="loginModal">
   <div class="modal-box">
-    <button class="modal-close" type="button" data-close-modal="loginModal">&times;</button>
+    <button class="modal-close" type="button" data-close-modal="loginModal" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h3>Admin login</h3>
     <p class="modal-subtitle">Sign in to add, edit, or remove content.</p>
     <button type="button" id="googleLoginBtn" class="btn btn-ghost google-btn">
